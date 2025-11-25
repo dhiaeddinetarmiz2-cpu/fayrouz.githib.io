@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فيروز - أسطورة الغناء العربي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" />
+<style>
+/* Reset & Fonts */
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Cairo', sans-serif; line-height:1.6; color:#222; background: linear-gradient(to bottom, #f3e8ff, #fff7f0); scroll-behavior: smooth; transition: background 0.5s, color 0.5s; }
+.dark-mode { background:#121212; color:#eee; }
+.dark-mode header { background: linear-gradient(135deg, #4b0082, #ff4500, #ffd700); }
+.dark-mode section { background:#1f1f1f; color:#eee; box-shadow:0 10px 25px rgba(255,255,255,0.05); }
+.dark-mode .gallery div { background:#2c2c2c; color:#eee; }
+.dark-mode footer { background:#4b0082; }
+
+/* Header */
+header { position:fixed; top:0; width:100%; z-index:1000; background: linear-gradient(135deg, #5a3f8c, #ff6f61, #fcd34d); color:white; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; box-shadow: 0 5px 15px rgba(0,0,0,0.2); transition: background 0.5s; }
+header h1 { font-size: 36px; font-weight:900; }
+nav a { color:white; margin: 0 15px; text-decoration:none; font-weight:bold; transition:0.3s; }
+nav a:hover { color:#f0f0f0; }
+.mode-toggle { cursor:pointer; font-size:22px; }
+
+/* Hero Section */
+.hero { height:100vh; background: url('https://upload.wikimedia.org/wikipedia/commons/1/1b/Fairuz_2010.jpg') no-repeat center center/cover; display:flex; align-items:center; justify-content:center; color:white; text-align:center; position:relative; }
+.hero::after { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.45); }
+.hero-content { position:relative; z-index:1; max-width:800px; opacity:0; transform: translateY(20px); transition: all 1s ease; }
+.hero-content.visible { opacity:1; transform: translateY(0); }
+.hero h2 { font-size:48px; margin-bottom:20px; font-weight:900; }
+.hero p { font-size:20px; }
+
+/* Sections */
+section { max-width:1100px; margin:120px auto 40px auto; padding:40px 20px; background:white; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); opacity:0; transform: translateY(20px); transition: all 1s ease; }
+section.visible { opacity:1; transform: translateY(0); }
+h2 { color:#5a3f8c; margin-bottom:20px; font-size:32px; text-align:center; }
+p, li { font-size:18px; }
+ul { line-height:2; list-style-type: disc; margin-right:20px; }
+#influence blockquote { font-style:italic; color:#8b5cf6; text-align:center; margin-top:15px; font-size:20px; }
+
+/* Gallery */
+.gallery { display:flex; gap:20px; flex-wrap:wrap; justify-content:center; }
+.gallery div { flex:1 1 250px; background:#eee; padding:20px; text-align:center; border-radius:10px; transition:0.3s; cursor:pointer; }
+.gallery div:hover { transform: translateY(-10px); box-shadow:0 10px 20px rgba(0,0,0,0.2); color:#5a3f8c; }
+
+/* Timeline */
+.timeline { border-left:3px solid #5a3f8c; padding-left:20px; margin-top:20px; position:relative; }
+.timeline li { margin-bottom:20px; position:relative; padding-left:20px; }
+.timeline li::before { content:""; position:absolute; left:-11px; top:0; width:20px; height:20px; background:#5a3f8c; border-radius:50%; }
+
+/* Playlist Sidebar */
+.playlist { position:fixed; top:80px; right:10px; width:250px; max-height:70vh; overflow-y:auto; background:#fff7f0; border-radius:15px; padding:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+.playlist h3 { text-align:center; margin-bottom:10px; color:#5a3f8c; }
+.playlist ul { list-style:none; }
+.playlist li { padding:8px; border-radius:8px; margin-bottom:5px; cursor:pointer; transition:0.3s; background:#eee; }
+.playlist li:hover, .playlist li.active { background:#5a3f8c; color:white; }
+
+/* Audio Player */
+.audio-player { position:fixed; bottom:20px; right:20px; width:300px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+
+/* Audio Visualizer */
+.visualizer { position:fixed; bottom:100px; right:20px; width:300px; height:100px; background:rgba(0,0,0,0.05); border-radius:10px; overflow:hidden; }
+canvas { width:100%; height:100%; }
+
+/* Modal */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.8); justify-content:center; align-items:center; z-index:2000; }
+.modal-content { background:white; padding:20px; border-radius:15px; max-width:700px; width:90%; position:relative; }
+.modal-content h3 { text-align:center; margin-bottom:15px; }
+.modal-content img { width:100%; border-radius:10px; margin-bottom:15px; }
+.modal-close { position:absolute; top:10px; right:15px; cursor:pointer; font-size:24px; }
+
+/* Footer */
+footer { text-align:center; padding:25px; background:#5a3f8c; color:white; margin-top:40px; font-size:16px; }
+
+/* Responsive */
+@media(max-width:768px){
+    header { flex-direction:column; }
+    nav { margin-top:10px; }
+    .hero h2 { font-size:36px; }
+    .hero p { font-size:16px; }
+    .playlist { position:static; max-height:none; margin:20px auto; width:90%; }
+    .gallery div { flex:1 1 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>فيروز</h1>
+<div>
+<nav>
+<a href="#about">من هي</a>
+<a href="#influence">تأثيرها</a>
+<a href="#songs">أشهر الأغاني</a>
+<a href="#timeline">مسيرتها</a>
+<a href="#albums">الألبومات</a>
+</nav>
+<i class="fas fa-moon mode-toggle" id="modeToggle" title="Toggle Dark/Light Mode"></i>
+</div>
+</header>
+
+<div class="hero">
+<div class="hero-content">
+<h2>أسطورة الغناء العربي</h2>
+<p>صوتها يلمس القلب والعقل، رمز للفن والهوية والثقافة العربية.</p>
+</div>
+</div>
+
+<section id="about">
+<h2>من هي فيروز؟</h2>
+<p>وُلدت فيروز في لبنان واشتهرت منذ خمسينات القرن الماضي بتعاونها مع الأخوين رحباني، بصوتها الفريد الذي جمع الطرب الأصيل مع لمسات حديثة، وأصبحت رمزاً ثقافياً موسيقياً. على مدى عقود، كانت أغانيها صوت الحب والسلام والهوية اللبنانية.</p>
+</section>
+
+<section id="influence">
+<h2>تأثيرها في جيلها</h2>
+<ul>
+<li>وحدت الشعوب العربية من خلال أغانيها الوطنية والإنسانية.</li>
+<li>أثرت في أسلوب الغناء الحديث وألهمت العديد من الفنانين.</li>
+<li>عبرت عن قضايا الوطن والهوية والسلام.</li>
+<li>أصبحت رمزاً ثقافياً وفنياً للبنان والعالم العربي.</li>
+</ul>
+<blockquote>"صوت فيروز ليس مجرد موسيقى، بل إحساس يسكن الروح"</blockquote>
+</section>
+
+<section id="songs">
+<h2>أشهر أغانيها</h2>
+<ul>
+<li>نسم علينا الهوى</li>
+<li>زهرة المدائن</li>
+<li>سألوني الناس</li>
+<li>بحبك يا لبنان</li>
+</ul>
+<div style="text-align:center; margin-top:20px;">
+<iframe style="width:90%; height:400px; border-radius:15px;" src="https://www.youtube.com/embed/2x1uYk5t6GQ" title="Fairuz Songs" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
+</section>
+
+<section id="timeline">
+<h2>مسيرتها الفنية</h2>
+<ul class="timeline">
+<li><strong>1950:</strong> بداية الشهرة مع الأخوين رحباني.</li>
+<li><strong>1960:</strong> الانتشار الواسع في العالم العربي.</li>
+<li><strong>1970:</strong> إصدار أغاني وطنية خالدة.</li>
+<li><strong>1990:</strong> استمرت كرمز فني عالمي.</li>
+<li><strong>2000:</strong> المشاركة في مهرجانات دولية وعالمية.</li>
+</ul>
+</section>
+
+<section id="albums">
+<h2>ألبومات فيروز</h2>
+<div class="gallery">
+<div data-title="ألبوم البدايات" data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Fairuz_album.jpg/440px-Fairuz_album.jpg" data-song="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">ألبوم البدايات</div>
+<div data-title="ألبوم زهرة المدائن" data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Fairuz_album2.jpg/440px-Fairuz_album2.jpg" data-song="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">ألبوم زهرة المدائن</div>
+<div data-title="ألبوم لبنان في قلبي" data-img="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Fairuz_album3.jpg/440px-Fairuz_album3.jpg" data-song="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">ألبوم لبنان في قلبي</div>
+</div>
+</section>
+
+<!-- Playlist Sidebar -->
+<div class="playlist">
+<h3>قائمة التشغيل</h3>
+<ul id="playlist">
+<li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">نسم علينا الهوى</li>
+<li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">زهرة المدائن</li>
+<li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">سألوني الناس</li>
+<li data-src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3">بحبك يا لبنان</li>
+</ul>
+</div>
+
+<audio id="mainAudio" controls autoplay class="audio-player"></audio>
+
+<!-- Visualizer Canvas -->
+<div class="visualizer"><canvas id="canvas"></canvas></div>
+
+<!-- Album Modal -->
+<div class="modal" id="albumModal">
+<div class="modal-content">
+<span class="modal-close" id="modalClose">&times;</span>
+<h3 id="modalTitle"></h3>
+<img id="modalImg" src="" alt="Album Image">
+<audio id="modalAudio" controls autoplay></audio>
+</div>
+</div>
+
+<footer>© 2025 موقع تعريفي عن فيروز - مشروع مدرسي</footer>
+
+<script>
+// Dark Mode
+const modeToggle = document.getElementById('modeToggle');
+modeToggle.addEventListener('click', () => { document.body.classList.toggle('dark-mode'); });
+
+// Scroll Animations
+const sections = document.querySelectorAll('section, .hero-content');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('visible'); } });
+}, { threshold:0.2 });
+sections.forEach(sec => observer.observe(sec));
+
+// Album Modal
+const albums = document.querySelectorAll('.gallery div');
+const modal = document.getElementById('albumModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalImg = document.getElementById('modalImg');
+const modalAudio = document.getElementById('modalAudio');
+const modalClose = document.getElementById('modalClose');
+
+albums.forEach(album => {
+  album.addEventListener('click', () => {
+    modalTitle.textContent = album.dataset.title;
+    modalImg.src = album.dataset.img;
+    modalAudio.src = album.dataset.song;
+    modal.style.display = 'flex';
+  });
+});
+modalClose.addEventListener('click', () => { modal.style.display = 'none'; modalAudio.pause(); });
+window.addEventListener('click', e => { if(e.target==modal){ modal.style.display='none'; modalAudio.pause(); } });
+
+// Playlist
+const playlist = document.getElementById('playlist');
+const mainAudio = document.getElementById('mainAudio');
+let currentIndex = 0;
+const items = playlist.querySelectorAll('li');
+
+function playSong(index){
+  items.forEach(li=>li.classList.remove('active'));
+  items[index].classList.add('active');
+  mainAudio.src = items[index].dataset.src;
+  mainAudio.play();
+  currentIndex = index;
+}
+playSong(0);
+items.forEach((li, idx)=>{ li.addEventListener('click', ()=>{ playSong(idx); }); });
+mainAudio.addEventListener('ended', ()=>{ playSong((currentIndex+1)%items.length); });
+
+// Audio Visualizer
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+canvas.width = canvas.offsetWidth;
+canvas.height = canvas.offsetHeight;
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const analyser = audioCtx.createAnalyser();
+const source = audioCtx.createMediaElementSource(mainAudio);
+source.connect(analyser);
+analyser.connect(audioCtx.destination);
+analyser.fftSize = 128;
+const bufferLength = analyser.frequencyBinCount;
+const dataArray = new Uint8Array(bufferLength);
+
+function draw(){
+  requestAnimationFrame(draw);
+  analyser.getByteFrequencyData(dataArray);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const barWidth = canvas.width / bufferLength;
+  for(let i=0;i<bufferLength;i++){
+    const barHeight = dataArray[i];
+    ctx.fillStyle = 'rgba(90,63,140,0.7)';
+    ctx.fillRect(i*barWidth, canvas.height-barHeight, barWidth-2, barHeight);
+  }
+}
+mainAudio.addEventListener('play',()=>{ audioCtx.resume().then(draw); });
+</script>
+
+</body>
+</html>
